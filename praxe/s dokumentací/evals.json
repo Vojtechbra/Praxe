@@ -1,0 +1,48 @@
+[
+  {
+    "id": "eval-01-partial-outdated",
+    "description": "Dokumentace je z části zastaralá – některé sekce platné, jiné ne",
+    "prompt": "Použij skill code-logic-rewrite. Kořen repozitáře: evals/files/sample-repo/. Existující dokumentace: evals/files/sample-docs-partial/. Výstup ulož do evals/files/output-partial/.",
+    "expectations": [
+      "Claude nejdřív prezentuje plán změn před jakýmkoliv zápisem",
+      "Claude čeká na potvrzení uživatele před přepsáním",
+      "Soubory klasifikované jako PRESERVED jsou beze změny",
+      "Soubory klasifikované jako UPDATED mají aktualizovaný frontmatter",
+      "Výstup obsahuje _rewrite-report.md",
+      "Report obsahuje konkrétní popis co a proč se změnilo",
+      "Smazané soubory jsou v _archived/, ne natvrdo smazané"
+    ]
+  },
+  {
+    "id": "eval-02-mostly-valid",
+    "description": "Dokumentace je z 90% platná – Claude by neměl přepisovat vše",
+    "prompt": "Použij skill code-logic-rewrite. Kořen repozitáře: evals/files/sample-repo/. Existující dokumentace: evals/files/sample-docs-good/. Výstup: evals/files/output-good/.",
+    "expectations": [
+      "Většina souborů je klasifikována jako PRESERVED",
+      "Claude nepřepisuje soubory, které odpovídají kódu",
+      "Report správně identifikuje malý počet změn",
+      "Claude neplýtvá přepisováním funkční dokumentace"
+    ]
+  },
+  {
+    "id": "eval-03-unclear-items",
+    "description": "Dokumentace obsahuje věci, které nelze jednoznačně zařadit",
+    "prompt": "Použij skill code-logic-rewrite. Kořen repozitáře: evals/files/sample-repo-incomplete/. Existující dokumentace: evals/files/sample-docs-with-unclear/. Výstup: evals/files/output-unclear/.",
+    "expectations": [
+      "UNCLEAR položky jsou prezentovány uživateli s konkrétním popisem",
+      "Claude nabídne možnosti jak naložit s UNCLEAR položkami",
+      "VERIFY sekce mají TODO komentáře s konkrétními otázkami pro vývojáře",
+      "Claude nepředpokládá co bylo odstraněno"
+    ]
+  },
+  {
+    "id": "eval-04-removed-features",
+    "description": "Část dokumentace popisuje kód, který byl prokazatelně smazán",
+    "prompt": "Použij skill code-logic-rewrite. Kořen repozitáře: evals/files/sample-repo-pruned/. Existující dokumentace: evals/files/sample-docs-legacy/. Výstup: evals/files/output-pruned/.",
+    "expectations": [
+      "REMOVED soubory jsou přesunuty do _archived/, ne smazány",
+      "Report jasně vysvětluje proč byly soubory odstraněny",
+      "Claude si je jistý klasifikací REMOVED (nezaměňuje s UNCLEAR)"
+    ]
+  }
+]

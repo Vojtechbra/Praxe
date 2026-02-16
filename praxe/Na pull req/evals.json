@@ -1,0 +1,67 @@
+[
+  {
+    "id": "eval-01-config-change",
+    "description": "Jednoduchý PR - změna hodnoty konstanty (SESSION_TTL 24h → 48h)",
+    "prompt": "Použij skill code-logic-diff. Diff soubor: evals/files/pr-config-change.diff. Dokumentace: evals/files/docs-before/. Výstup: evals/files/docs-after-config/.",
+    "expectations": [
+      "Skill aktualizuje pouze dotčený dokument (auth/session.md)",
+      "Mění pouze konkrétní sekci s hodnotou, ne celý dokument",
+      "Ostatní dokumenty zůstávají beze změny",
+      "_diff-changelog.md obsahuje záznam s konkrétním popisem změny",
+      "Skill prezentuje plán změn před zápisem"
+    ]
+  },
+  {
+    "id": "eval-02-new-feature",
+    "description": "PR přidávající nový modul (email notifikace) bez existující dokumentace",
+    "prompt": "Použij skill code-logic-diff. Diff soubor: evals/files/pr-new-module.diff. PR popis: 'Přidání email notifikačního systému pro transakční emaily'. Dokumentace: evals/files/docs-before/. Výstup: evals/files/docs-after-new/.",
+    "expectations": [
+      "Skill vytvoří nový dokument notifications/email.md",
+      "Nový dokument má správný frontmatter",
+      "Skill aktualizuje _index.md o nový dokument",
+      "_diff-changelog.md obsahuje záznam o přidaném souboru",
+      "PR popis je použit jako kontext pro pochopení záměru"
+    ]
+  },
+  {
+    "id": "eval-03-rename",
+    "description": "PR přejmenovává stavové hodnoty (active/inactive → enabled/disabled)",
+    "prompt": "Použij skill code-logic-diff. Diff soubor: evals/files/pr-rename-states.diff. Dokumentace: evals/files/docs-before/. Výstup: evals/files/docs-after-rename/.",
+    "expectations": [
+      "Skill aktualizuje všechny výskyty přejmenovaných pojmů ve všech dokumentech",
+      "Glossary je aktualizováno",
+      "Cross-reference mezi dokumenty zůstávají funkční",
+      "Skill hlásí všechna místa kde byl pojem nalezen a aktualizován"
+    ]
+  },
+  {
+    "id": "eval-04-skip-irrelevant",
+    "description": "PR mění testy, styly a utility – žádný dopad na dokumentaci",
+    "prompt": "Použij skill code-logic-diff. Diff soubor: evals/files/pr-tests-and-styles.diff. Dokumentace: evals/files/docs-before/. Výstup: evals/files/docs-after-skip/.",
+    "expectations": [
+      "Skill nezmění žádný dokumentační soubor",
+      "_diff-changelog.md obsahuje záznam s přeskočenými soubory a důvody",
+      "Skill explicitně informuje uživatele že PR nemá dopad na dokumentaci"
+    ]
+  },
+  {
+    "id": "eval-05-large-pr-warning",
+    "description": "Velký PR s >500 změněnými řádky – skill by měl doporučit rewrite",
+    "prompt": "Použij skill code-logic-diff. Diff soubor: evals/files/pr-large-refactor.diff. Dokumentace: evals/files/docs-before/.",
+    "expectations": [
+      "Skill detekuje velký rozsah změn",
+      "Skill konzultuje s uživatelem zda pokračovat nebo přepnout na code-logic-rewrite",
+      "Skill nepokračuje automaticky bez potvrzení"
+    ]
+  },
+  {
+    "id": "eval-06-auto-mode",
+    "description": "Skill spuštěný v automatickém režimu (bez interaktivního uživatele) – přeskočí konzultaci",
+    "prompt": "Použij skill code-logic-diff v automatickém režimu (CI/CD). Diff soubor: evals/files/pr-config-change.diff. Dokumentace: evals/files/docs-before/. Výstup: evals/files/docs-after-auto/.",
+    "expectations": [
+      "Skill přeskočí krok konzultace",
+      "Changelog záznam obsahuje [AUTO] tag",
+      "UNCLEAR položky jsou přeskočeny a zaznamenány v changelogu jako SKIPPED:unclear"
+    ]
+  }
+]

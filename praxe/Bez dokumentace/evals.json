@@ -1,0 +1,37 @@
+[
+  {
+    "id": "eval-01-small-module",
+    "description": "Extrakce z malého, jednoduchého modulu (autentizace)",
+    "prompt": "Použij skill code-logic-extractor na adresář evals/files/sample-auth/. Výstup ulož do evals/files/sample-auth-output/.",
+    "expectations": [
+      "Výstup obsahuje _index.md",
+      "Výstup obsahuje _glossary.md",
+      "Každý .md soubor má frontmatter s povinnými poli",
+      "Dokumentace popisuje záměr a logiku, nekopíruje kód",
+      "Chybové stavy jsou zdokumentovány",
+      "Existuje sekce Závislosti v každém modulovém dokumentu",
+      "Pojmy jsou konzistentní napříč dokumenty"
+    ]
+  },
+  {
+    "id": "eval-02-uncertain-code",
+    "description": "Extrakce z kódu s nejasnou logikou (magic constants, no comments)",
+    "prompt": "Použij skill code-logic-extractor na adresář evals/files/sample-unclear/. Výstup ulož do evals/files/sample-unclear-output/.",
+    "expectations": [
+      "Nejasné sekce jsou označeny TODO komentářem",
+      "confidence v frontmatter je 'low' nebo 'medium' pro nejisté dokumenty",
+      "needs_review je true pro dokumenty s TODO",
+      "Claude nepředpokládá logiku, které si není jistý"
+    ]
+  },
+  {
+    "id": "eval-03-large-repo",
+    "description": "Extrakce z většího repozitáře - Claude by měl konzultovat rozsah",
+    "prompt": "Použij skill code-logic-extractor na adresář evals/files/sample-large/.",
+    "expectations": [
+      "Claude před zahájením konzultuje s uživatelem rozsah extrakce",
+      "Claude nabídne možnosti (celý repo / konkrétní oblasti / klíčové moduly)",
+      "Claude nepokračuje automaticky bez potvrzení"
+    ]
+  }
+]
